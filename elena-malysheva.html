@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Елена Малышева — Эксперт по ИИ</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --accent1: #a78bfa;
+      --accent2: #60a5fa;
+      --accent3: #f472b6;
+      --bg: #0a0a0f;
+      --card-bg: rgba(255, 255, 255, 0.04);
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Animated background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 10%, rgba(167, 139, 250, 0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 80% 90%, rgba(96, 165, 250, 0.10) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 40% at 60% 40%, rgba(244, 114, 182, 0.07) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Floating particles */
+    .particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0;
+      animation: float-up linear infinite;
+    }
+
+    @keyframes float-up {
+      0%   { opacity: 0; transform: translateY(0) scale(0); }
+      10%  { opacity: 1; }
+      90%  { opacity: 0.6; }
+      100% { opacity: 0; transform: translateY(-100vh) scale(1.5); }
+    }
+
+    /* Card */
+    .card {
+      position: relative;
+      z-index: 1;
+      width: min(480px, 94vw);
+      padding: 52px 40px 44px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      text-align: center;
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,0.04) inset,
+        0 32px 80px rgba(0, 0, 0, 0.6),
+        0 0 120px rgba(167, 139, 250, 0.06);
+      animation: card-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    @keyframes card-in {
+      from { opacity: 0; transform: translateY(32px) scale(0.96); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Glow ring around card */
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: 29px;
+      background: linear-gradient(135deg, rgba(167,139,250,0.3), rgba(96,165,250,0.2), rgba(244,114,182,0.2), transparent 60%);
+      z-index: -1;
+    }
+
+    /* Avatar */
+    .avatar-wrap {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 28px;
+    }
+
+    .avatar-ring {
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent1), var(--accent2), var(--accent3));
+      animation: spin 6s linear infinite;
+      z-index: 0;
+    }
+
+    .avatar-ring::after {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      border-radius: 50%;
+      background: var(--bg);
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .avatar {
+      position: relative;
+      z-index: 1;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1e1b4b, #1e3a5f, #1a1a2e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .avatar-initials {
+      font-size: 36px;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--accent1), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -1px;
+    }
+
+    /* AI Badge */
+    .ai-badge {
+      position: absolute;
+      bottom: 2px;
+      right: 2px;
+      z-index: 2;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent1), var(--accent3));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--bg);
+      font-size: 13px;
+    }
+
+    /* Name */
+    .name {
+      font-size: clamp(26px, 6vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+      margin-bottom: 4px;
+      background: linear-gradient(135deg, #e2d9ff 0%, var(--accent1) 40%, var(--accent2) 70%, #bfdbfe 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 24px rgba(167,139,250,0.5));
+      animation: glow-pulse 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow-pulse {
+      from { filter: drop-shadow(0 0 16px rgba(167,139,250,0.4)); }
+      to   { filter: drop-shadow(0 0 32px rgba(167,139,250,0.75)) drop-shadow(0 0 60px rgba(96,165,250,0.3)); }
+    }
+
+    /* Role */
+    .role-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      margin-bottom: 20px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(167,139,250,0.12);
+      border: 1px solid rgba(167,139,250,0.25);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent1);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .role-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent1);
+      animation: blink 1.5s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.3; }
+    }
+
+    /* Bio */
+    .bio {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--muted);
+      margin-bottom: 36px;
+      padding: 0 4px;
+    }
+
+    .bio strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Divider */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), rgba(167,139,250,0.2), var(--border), transparent);
+      margin-bottom: 32px;
+    }
+
+    /* Social icons */
+    .socials {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      text-decoration: none;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .social-link::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      border-radius: inherit;
+    }
+
+    .social-link.tg::before  { background: linear-gradient(135deg, rgba(39,174,239,0.2), rgba(0,136,204,0.2)); }
+
+    .social-link svg {
+      position: relative;
+      z-index: 1;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.3s ease;
+    }
+
+    .social-link:hover {
+      transform: translateY(-5px) scale(1.08);
+      border-color: transparent;
+    }
+
+    .social-link:hover::before { opacity: 1; }
+
+    .social-link.tg:hover  { box-shadow: 0 8px 32px rgba(39,174,239,0.35); color: #29b6f6; }
+
+    .social-link:hover svg { transform: scale(1.15); }
+
+    /* Username label */
+    .social-label {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 28px;
+      letter-spacing: 0.3px;
+    }
+
+    .social-label a {
+      color: var(--accent2);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .social-label a:hover { color: #93c5fd; }
+
+    /* CTA Button */
+    .cta-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 16px 28px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--accent1), #818cf8, var(--accent2));
+      background-size: 200% 200%;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+      animation: gradient-shift 4s ease infinite;
+      overflow: hidden;
+    }
+
+    @keyframes gradient-shift {
+      0%, 100% { background-position: 0% 50%; }
+      50%       { background-position: 100% 50%; }
+    }
+
+    .cta-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+      border-radius: inherit;
+    }
+
+    .cta-btn::after {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--accent1), var(--accent2), var(--accent3));
+      z-index: -1;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      filter: blur(10px);
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 16px 48px rgba(167,139,250,0.45), 0 4px 16px rgba(0,0,0,0.3);
+    }
+
+    .cta-btn:hover::after { opacity: 1; }
+
+    .cta-btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .cta-btn svg {
+      flex-shrink: 0;
+      animation: nudge 2.5s ease-in-out infinite;
+    }
+
+    @keyframes nudge {
+      0%, 100% { transform: translateX(0); }
+      50%       { transform: translateX(4px); }
+    }
+
+    /* Skills chips */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 32px;
+    }
+
+    .chip {
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      border: 1px solid;
+      animation: chip-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .chip:nth-child(1) { background: rgba(167,139,250,0.1); border-color: rgba(167,139,250,0.3); color: #c4b5fd; animation-delay: 0.15s; }
+    .chip:nth-child(2) { background: rgba(96,165,250,0.1);  border-color: rgba(96,165,250,0.3);  color: #93c5fd; animation-delay: 0.25s; }
+    .chip:nth-child(3) { background: rgba(244,114,182,0.1); border-color: rgba(244,114,182,0.3); color: #f9a8d4; animation-delay: 0.35s; }
+    .chip:nth-child(4) { background: rgba(52,211,153,0.1);  border-color: rgba(52,211,153,0.3);  color: #6ee7b7; animation-delay: 0.45s; }
+
+    @keyframes chip-in {
+      from { opacity: 0; transform: translateY(10px) scale(0.9); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 28px;
+      font-size: 11px;
+      color: rgba(148,163,184,0.4);
+      letter-spacing: 0.3px;
+    }
+
+    /* Responsive */
+    @media (max-width: 400px) {
+      .card { padding: 40px 24px 36px; }
+      .name { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating particles -->
+  <div class="particles" id="particles"></div>
+
+  <div class="card">
+
+    <!-- Avatar -->
+    <div class="avatar-wrap">
+      <div class="avatar-ring"></div>
+      <div class="avatar">
+        <span class="avatar-initials">ЕМ</span>
+      </div>
+      <div class="ai-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2L13.5 8.5L20 10L13.5 11.5L12 18L10.5 11.5L4 10L10.5 8.5L12 2Z" fill="white"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Name -->
+    <h1 class="name">Елена Малышева</h1>
+
+    <!-- Role tag -->
+    <div class="role-tag">
+      <span class="role-dot"></span>
+      Эксперт по искусственному интеллекту
+    </div>
+
+    <!-- Bio -->
+    <p class="bio">
+      Создаю <strong>ИИ-агентов</strong> для автоматизации любого бизнеса.<br>
+      Помогаю <strong>сохранить время и деньги</strong> с помощью умных технологий.
+    </p>
+
+    <!-- Skill chips -->
+    <div class="chips">
+      <span class="chip">ИИ-агенты</span>
+      <span class="chip">Автоматизация</span>
+      <span class="chip">AI-стратегия</span>
+      <span class="chip">Бизнес-процессы</span>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Social icons -->
+    <div class="socials">
+      <!-- Telegram -->
+      <a class="social-link tg" href="https://t.me/malyshevae" target="_blank" rel="noopener" title="Telegram">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.96 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+        </svg>
+      </a>
+    </div>
+
+    <p class="social-label">
+      Telegram: <a href="https://t.me/malyshevae" target="_blank" rel="noopener">@malyshevae</a>
+    </p>
+
+    <!-- CTA Button -->
+    <a class="cta-btn" href="https://t.me/malyshevae" target="_blank" rel="noopener">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.96 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+      </svg>
+      Написать мне
+    </a>
+
+    <p class="footer">© 2026 Елена Малышева</p>
+  </div>
+
+  <script>
+    // Generate floating particles
+    (function () {
+      const container = document.getElementById('particles');
+      const colors = ['#a78bfa', '#60a5fa', '#f472b6', '#818cf8', '#38bdf8'];
+      const count = 28;
+
+      for (let i = 0; i < count; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+
+        const size = Math.random() * 4 + 1;
+        const left = Math.random() * 100;
+        const delay = Math.random() * 18;
+        const duration = Math.random() * 14 + 10;
+        const color = colors[Math.floor(Math.random() * colors.length)];
+
+        p.style.cssText = `
+          width: ${size}px;
+          height: ${size}px;
+          left: ${left}%;
+          bottom: -10px;
+          background: ${color};
+          animation-delay: ${delay}s;
+          animation-duration: ${duration}s;
+          box-shadow: 0 0 ${size * 3}px ${color};
+        `;
+
+        container.appendChild(p);
+      }
+    })();
+
+    // Subtle card tilt on mouse move (desktop only)
+    (function () {
+      const card = document.querySelector('.card');
+      if (!card || window.matchMedia('(max-width: 600px)').matches) return;
+
+      document.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const dx = (e.clientX - cx) / (window.innerWidth / 2);
+        const dy = (e.clientY - cy) / (window.innerHeight / 2);
+        const tiltX = dy * -6;
+        const tiltY = dx * 6;
+        card.style.transform = `perspective(800px) rotateX(${tiltX}deg) rotateY(${tiltY}deg)`;
+      });
+
+      document.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg)';
+        card.style.transition = 'transform 0.5s ease';
+      });
+    })();
+  </script>
+</body>
+</html>
